@@ -90,7 +90,8 @@ export function createWorkSync(opts: SyncOptions) {
 
   /** 拉取单个会话的消息(打开会话时;按 seq 升序) */
   async function loadMessages(threadId: string): Promise<{ items: unknown[]; __notOk?: boolean; error?: string }> {
-    const r = await api.messageList({ threadId, beforeSeq: 9007199254740991, limit: 200  // S03:取最新尾页,旧版 afterSeq:0 只见最早 200 条 })
+    // S03:取最新尾页,旧版 afterSeq:0 只见最早 200 条
+    const r = await api.messageList({ threadId, beforeSeq: 9007199254740991, limit: 200 })
     if (r.__notOk) return { items: [], __notOk: true, error: r.error }
     const items = (r.items as unknown[]) || []
     await store.setMessages(threadId, items as never)
